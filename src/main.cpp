@@ -6,6 +6,10 @@
 int TIME_UNTIL_WARMUP = 60000;
 unsigned long startTime;
 unsigned long elapsedSeconds;
+float maxMgL = 10;
+float minMgL = 0.05;
+float mgCoefficient = 4095 / (maxMgL - minMgL);
+float promileCoefficient = 2.1;
 
 int GPIOPin = 3;
 int alcoholValue = 0;
@@ -28,8 +32,13 @@ void printWarming() {
 void printAlcohol(int value) {
   M5Cardputer.Display.setTextSize(3);
   M5Cardputer.Display.setTextColor(WHITE);
-  M5Cardputer.Display.setCursor(110, 55);
-  M5Cardputer.Display.println(value);
+  M5Cardputer.Display.setCursor(40, 45);
+  M5Cardputer.Display.print(value / mgCoefficient + minMgL, 2);
+  M5Cardputer.Display.println(" mg/l");
+
+  M5Cardputer.Display.setCursor(40, 70);
+  M5Cardputer.Display.print((value / mgCoefficient + minMgL) * promileCoefficient, 2);
+  M5Cardputer.Display.println(" Per");
 }
 
 void printAlcoholLevel(int value) {
